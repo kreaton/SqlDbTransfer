@@ -1,0 +1,41 @@
+name: MariaDB tests
+
+# All tests, with a real MariaDB server. The release waits for them, and they also run on
+# every other branch, so Dependabot's updates are tested before they are merged.
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, changelog]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Service containers need Linux. The tests don't use the Windows part of the app.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: test # only for this throwaway server
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 3s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test tests/SqlDbTransfer.Core.Tests
+        env:
+          SQLDBTRANSFER_TEST_SERVER: 127.0.0.1;3306;root;test

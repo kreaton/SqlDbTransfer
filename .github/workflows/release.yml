@@ -14,7 +14,11 @@ permissions:
   contents: write # create the GitHub release and upload its assets
 
 jobs:
+  mariadb:
+    uses: ./.github/workflows/mariadb-tests.yml
+
   release:
+    needs: mariadb
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -24,7 +28,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      # A failing test stops the release
+      # A failing test stops the release. The tests that need a server ran in the job above.
       - name: Test
         run: dotnet test tests/SqlDbTransfer.Core.Tests
 

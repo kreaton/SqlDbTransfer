@@ -104,7 +104,7 @@ $env:SQLDBTRANSFER_TEST_SERVER = "127.0.0.1;3307;user;password"
 
 ### Releases
 
-Every push to `main` runs the tests and, if they pass, builds and publishes the next version as a GitHub release (`.github/workflows/release.yml`, which runs `src/SqlDbTransfer.Wpf/BuildRelease.ps1` with [Velopack](https://velopack.io)). To push without releasing, add `[skip ci]` to the commit message. To build an installer locally without publishing, run `src\SqlDbTransfer.Wpf\BuildRelease.ps1 -LocalOnly`. It needs the vpk tool at the same version as the Velopack package:
+Every push to `main` runs the tests, also against a MariaDB server (`.github/workflows/mariadb-tests.yml`), and, if they pass, builds and publishes the next version as a GitHub release (`.github/workflows/release.yml`, which runs `src/SqlDbTransfer.Wpf/BuildRelease.ps1` with [Velopack](https://velopack.io)). To push without releasing, add `[skip ci]` to the commit message. To build an installer locally without publishing, run `src\SqlDbTransfer.Wpf\BuildRelease.ps1 -LocalOnly`. It needs the vpk tool at the same version as the Velopack package:
 
 ```powershell
 dotnet tool install -g vpk --version 1.3.39-g8d2844f
