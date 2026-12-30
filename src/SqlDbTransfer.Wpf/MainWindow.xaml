@@ -1,0 +1,200 @@
+<Window x:Class="SqlDbTransfer.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SqlDbTransfer" Icon="app.ico" Width="980" Height="800" MinWidth="820" MinHeight="680"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleWhen" />
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#40808080" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="Muted" TargetType="TextBlock">
+            <Setter Property="Opacity" Value="0.7" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="Padding" Value="0,8,0,4" />
+            <!-- A custom style replaces the Fluent one, so the theme colour has to be set again. -->
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Style>
+    </Window.Resources>
+
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="OnAbout" />
+    </Window.CommandBindings>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="3*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+        </Grid.RowDefinitions>
+
+        <!-- Connections -->
+        <Grid IsEnabled="{Binding IsIdle}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding MariaDbRole}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
+                        <TextBlock Text="MariaDB" Style="{StaticResource Heading}" />
+                    </DockPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Label Content="_Host" Target="{Binding ElementName=HostBox}" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="HostBox" Text="{Binding Host, UpdateSourceTrigger=PropertyChanged}" />
+                            <Label Content="_Database" Target="{Binding ElementName=DatabaseBox}" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="DatabaseBox" Text="{Binding Database, UpdateSourceTrigger=PropertyChanged}" />
+                            <Label Content="_User" Target="{Binding ElementName=UserBox}" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="UserBox" Text="{Binding User, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <Label Content="Po_rt" Target="{Binding ElementName=PortBox}" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="PortBox" Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" />
+                            <Label Content="Encr_yption" Target="{Binding ElementName=TlsCombo}" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="TlsCombo" ItemsSource="{Binding TlsModes}" SelectedItem="{Binding Tls}" HorizontalAlignment="Stretch" />
+                            <Label Content="_Password" Target="{Binding ElementName=PasswordInput}" Style="{StaticResource FieldLabel}" />
+                            <PasswordBox x:Name="PasswordInput" PasswordChanged="OnPasswordChanged" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0" Width="84">
+                <Button Command="{Binding SwitchDirectionCommand}" Content="{Binding DirectionArrow}" FontSize="26"
+                        HorizontalAlignment="Center" Width="60" Height="48" Padding="0"
+                        ToolTip="Switch direction" AutomationProperties.Name="Switch direction" />
+                <TextBlock Text="{Binding DirectionText}" Style="{StaticResource Muted}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,0" />
+            </StackPanel>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding SqliteRole}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
+                        <TextBlock Text="SQLite" Style="{StaticResource Heading}" />
+                    </DockPanel>
+                    <Label Content="_File" Target="{Binding ElementName=FileBox}" Style="{StaticResource FieldLabel}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="_Browse…" Command="{Binding BrowseCommand}" Margin="8,0,0,0" />
+                        <TextBox x:Name="FileBox" Text="{Binding SqlitePath, UpdateSourceTrigger=PropertyChanged}" />
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0"
+                               Text="As a target, a new file is created if it does not exist. Other tables in an existing file are left alone."
+                               Visibility="{Binding IsToSqlite, Converter={StaticResource VisibleWhen}}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Tables and options -->
+        <Grid Grid.Row="1" Margin="0,16,0,0" IsEnabled="{Binding IsIdle}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="280" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" Content="_Load tables" Command="{Binding LoadTablesCommand}" />
+                        <CheckBox IsChecked="{Binding AllSelected}" VerticalAlignment="Center" AutomationProperties.Name="Select all tables">
+                            <TextBlock Text="Tables" Style="{StaticResource Heading}" />
+                        </CheckBox>
+                        <TextBlock Text="{Binding SelectionText}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="12,0" />
+                    </DockPanel>
+                    <ListBox ItemsSource="{Binding Tables}" HorizontalContentAlignment="Stretch"
+                             VirtualizingPanel.IsVirtualizing="True" BorderThickness="0" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <!-- Negative margin: the Fluent list row padding is generous for a dense list. -->
+                                <DockPanel Margin="0,-8">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Rows, StringFormat={}{0} rows}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
+                                    <CheckBox IsChecked="{Binding IsSelected}">
+                                        <!-- A TextBlock, because plain content would treat _ in a name as an access key. -->
+                                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                    </CheckBox>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <!-- Negative margin: the button is taller than the heading and must not push the options down. -->
+                            <Button DockPanel.Dock="Right" Content="_About…" Command="ApplicationCommands.Help" VerticalAlignment="Top" Margin="0,0,0,-12"
+                                    ToolTip="Version, updates and credits (F1)" />
+                            <TextBlock Text="Options" Style="{StaticResource Heading}" />
+                        </DockPanel>
+                        <CheckBox Content="Copy rows" IsChecked="{Binding IncludeData}" />
+                        <CheckBox Content="Create indexes" IsChecked="{Binding IncludeIndexes}" />
+                        <CheckBox Content="Create foreign keys" IsChecked="{Binding IncludeForeignKeys}" />
+                        <CheckBox Content="Try to copy views" IsChecked="{Binding IncludeViews}" />
+                        <CheckBox Content="Replace existing tables" IsChecked="{Binding ReplaceExisting}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Progress -->
+        <Grid Grid.Row="2" Margin="0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Status}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Status}" Margin="0,0,0,6"
+                           AutomationProperties.LiveSetting="Polite" />
+                <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}" IsIndeterminate="{Binding IsIndeterminate}" Height="6" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="_Cancel" Command="{Binding CancelCommand}" MinWidth="90" Margin="16,0,0,0" />
+            <Button Grid.Column="2" Content="_Start transfer" Command="{Binding StartCommand}" MinWidth="120" Margin="8,0,0,0" FontWeight="SemiBold" />
+        </Grid>
+
+        <!-- Log -->
+        <Border Grid.Row="3" Style="{StaticResource Card}" Padding="8">
+            <ListBox ItemsSource="{Binding Log}" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Log">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="0,-6">
+                            <TextBlock Text="{Binding Icon}" Width="22">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Level}" Value="Success"><Setter Property="Foreground" Value="#2E9E5B" /></DataTrigger>
+                                            <DataTrigger Binding="{Binding Level}" Value="Warning"><Setter Property="Foreground" Value="#C77700" /></DataTrigger>
+                                            <DataTrigger Binding="{Binding Level}" Value="Error"><Setter Property="Foreground" Value="#E0453A" /></DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+    </Grid>
+</Window>

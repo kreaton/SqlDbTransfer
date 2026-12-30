@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/SqlDbTransfer.Core/SqlDbTransfer.Core.csproj" />
+  <Project Path="src/SqlDbTransfer.Wpf/SqlDbTransfer.Wpf.csproj" />
+  <Project Path="tests/SqlDbTransfer.Core.Tests/SqlDbTransfer.Core.Tests.csproj" />
+</Solution>
