@@ -3,6 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="SqlDbTransfer" Icon="app.ico" Width="980" Height="800" MinWidth="820" MinHeight="680"
         WindowStartupLocation="CenterScreen">
+    <!-- Our own title bar inside a normal window. The glass covers the whole window, as the theme's background needs. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" GlassFrameThickness="-1" ResizeBorderThickness="6" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="VisibleWhen" />
         <Style x:Key="Card" TargetType="Border">
@@ -23,13 +27,64 @@
             <!-- A custom style replaces the Fluent one, so the theme colour has to be set again. -->
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
         </Style>
+        <Style x:Key="CaptionButton" TargetType="Button">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Box" Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#33FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#4DFFFFFF" />
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True" />
+                                    <Condition Property="Tag" Value="close" />
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Box" Property="Background" Value="#C42B1C" />
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Window.CommandBindings>
         <CommandBinding Command="ApplicationCommands.Help" Executed="OnAbout" />
     </Window.CommandBindings>
 
-    <Grid Margin="20">
+    <DockPanel x:Name="Root">
+    <!-- Title bar, from the navy of the app icon to the teal of its database -->
+    <DockPanel x:Name="TitleBar" DockPanel.Dock="Top" Height="40">
+        <DockPanel.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#202C48" />
+                <GradientStop Color="#1C7480" Offset="1" />
+            </LinearGradientBrush>
+        </DockPanel.Background>
+        <Border Width="22" Height="22" Margin="11,0,8,0" CornerRadius="5" BorderBrush="#B3FFFFFF" BorderThickness="1">
+            <Image Source="app.ico" RenderOptions.BitmapScalingMode="HighQuality" />
+        </Border>
+        <Button DockPanel.Dock="Right" Style="{StaticResource CaptionButton}" Content="&#xE8BB;" Tag="close" ToolTip="Close" Click="OnCloseClick" />
+        <Button x:Name="MaximizeButton" DockPanel.Dock="Right" Style="{StaticResource CaptionButton}" Content="&#xE922;" ToolTip="Maximize" Click="OnMaximizeClick" />
+        <Button DockPanel.Dock="Right" Style="{StaticResource CaptionButton}" Content="&#xE921;" ToolTip="Minimize" Click="OnMinimizeClick" />
+        <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" />
+    </DockPanel>
+
+    <Grid Margin="20,16,20,20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="3*" />
@@ -197,4 +252,5 @@
             </ListBox>
         </Border>
     </Grid>
+    </DockPanel>
 </Window>
