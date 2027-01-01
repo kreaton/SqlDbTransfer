@@ -1,4 +1,4 @@
-# SqlDbTransfer
+# SqlDb Transfer
 
 [![Release](https://img.shields.io/github/v/release/kreaton/SqlDbTransfer)](https://github.com/kreaton/SqlDbTransfer/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -7,11 +7,11 @@
 ![WPF](https://img.shields.io/badge/UI-WPF-lightgrey)
 [![GitHub stars](https://img.shields.io/github/stars/kreaton/SqlDbTransfer?style=flat&logo=github&color=yellow)](https://github.com/kreaton/SqlDbTransfer/stargazers)
 
-⭐ If SqlDbTransfer earns a place on your machine, [star it on GitHub](https://github.com/kreaton/SqlDbTransfer). It's free, made by one developer, and stars are how other people find it. I'd also be grateful if you <a href="https://www.buymeacoffee.com/phejndorf"><img src="https://img.shields.io/badge/buy%20me%20a%20coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black" alt="buy me a coffee ☕" align="top"></a> to show your appreciation.
+⭐ If SqlDb Transfer earns a place on your machine, [star it on GitHub](https://github.com/kreaton/SqlDbTransfer). It's free, made by one developer, and stars are how other people find it. I'd also be grateful if you <a href="https://www.buymeacoffee.com/phejndorf"><img src="https://img.shields.io/badge/buy%20me%20a%20coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black" alt="buy me a coffee ☕" align="top"></a> to show your appreciation.
 
 ⬇️ **[Download the installer](https://github.com/kreaton/SqlDbTransfer/releases/latest/download/SqlDbTransfer-win-Setup.exe)** · [How to install](#install)
 
-![SqlDbTransfer with a MariaDB database on the left, a SQLite file on the right, and the tables to copy below](images/screenshot.png)
+![SqlDb Transfer with a MariaDB database on the left, a SQLite file on the right, and the tables to copy below](images/screenshot.png)
 
 **Copies databases between MariaDB (or MySQL) and SQLite, in either direction. For Windows.**
 
@@ -129,7 +129,7 @@ This project is distributed under the terms of the [MIT License](LICENSE).
 <!-- notices:start -->
 ### Independent development
 
-SqlDbTransfer is an independent, personal project developed by Per Hejndorf. It is not affiliated with, endorsed by or sponsored by MariaDB, Oracle, the SQLite project, Microsoft or any other rights holder. Product names and logos are trademarks of their respective owners and are used only to identify the services and tools the project works with.
+SqlDb Transfer is an independent, personal project developed by Per Hejndorf. It is not affiliated with, endorsed by or sponsored by MariaDB, Oracle, the SQLite project, Microsoft or any other rights holder. Product names and logos are trademarks of their respective owners and are used only to identify the services and tools the project works with.
 
 ### Third-party notices and asset provenance
 

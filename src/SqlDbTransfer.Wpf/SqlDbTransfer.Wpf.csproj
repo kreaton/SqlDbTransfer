@@ -5,8 +5,8 @@
     <UseWPF>true</UseWPF>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>SqlDbTransfer</AssemblyName>
-    <Product>SqlDbTransfer</Product>
-    <AssemblyTitle>SqlDbTransfer</AssemblyTitle>
+    <Product>SqlDb Transfer</Product>
+    <AssemblyTitle>SqlDb Transfer</AssemblyTitle>
     <Description>Copies databases between MariaDB or MySQL and SQLite.</Description>
     <!-- The version is set in Directory.Build.props. -->
     <ApplicationIcon>app.ico</ApplicationIcon>

@@ -1,7 +1,7 @@
 <Window x:Class="SqlDbTransfer.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="SqlDbTransfer" Icon="app.ico" Width="980" Height="800" MinWidth="820" MinHeight="680"
+        Title="SqlDb Transfer" Icon="app.ico" Width="980" Height="800" MinWidth="820" MinHeight="680"
         WindowStartupLocation="CenterScreen">
     <!-- Our own title bar inside a normal window. The glass covers the whole window, as the theme's background needs. -->
     <WindowChrome.WindowChrome>

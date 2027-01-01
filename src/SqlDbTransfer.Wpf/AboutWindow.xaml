@@ -1,7 +1,7 @@
 <Window x:Class="SqlDbTransfer.Wpf.AboutWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Icon="app.ico" Title="About SqlDbTransfer"
+        Icon="app.ico" Title="About SqlDb Transfer"
         SizeToContent="WidthAndHeight" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
     <!-- Hyperlinks open in the default browser via OnLink; the texts mirror THIRD-PARTY-NOTICES.md. -->
@@ -10,7 +10,7 @@
             <Image x:Name="AppIcon" Width="64" Height="64" VerticalAlignment="Top"
                    RenderOptions.BitmapScalingMode="HighQuality" />
             <StackPanel Margin="18,2,0,0" VerticalAlignment="Center">
-                <TextBlock Text="SqlDbTransfer" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock Text="SqlDb Transfer" FontSize="22" FontWeight="SemiBold" />
                 <TextBlock x:Name="VersionText" Margin="0,2,0,0" Opacity="0.7" />
             </StackPanel>
         </StackPanel>

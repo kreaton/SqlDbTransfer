@@ -13,7 +13,7 @@ Set-Location -Path $PSScriptRoot
 $ErrorActionPreference = 'Stop'
 
 $AppName = "SqlDbTransfer"
-$Title = "SqlDbTransfer"
+$Title = "SqlDb Transfer"
 $RepoUrl = "https://github.com/kreaton/SqlDbTransfer"
 $PublishDir = ".\publish"
 $ReleasesDir = ".\Releases"
